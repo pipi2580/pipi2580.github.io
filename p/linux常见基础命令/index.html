@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="本文将学习Linux系统中的一些常用的命令以及相关的参数">
+<title>Linux常见基础命令</title>
+
+<link rel='canonical' href='https://pipi2580.github.io/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/'>
+
+<link rel="stylesheet" href="/scss/style.min.8aa6cd9e72bdc98b600a4e48b813d73f334f8d36af54697502ebd1c8c4c5f676.css"><meta property='og:title' content="Linux常见基础命令">
+<meta property='og:description' content="本文将学习Linux系统中的一些常用的命令以及相关的参数">
+<meta property='og:url' content='https://pipi2580.github.io/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/'>
+<meta property='og:site_name' content='皮皮'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='Linux' /><meta property='article:published_time' content='2025-11-27T23:07:12&#43;08:00'/><meta property='article:modified_time' content='2025-11-27T23:07:12&#43;08:00'/>
+<meta name="twitter:title" content="Linux常见基础命令">
+<meta name="twitter:description" content="本文将学习Linux系统中的一些常用的命令以及相关的参数">
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/img/%E5%B0%8F%E4%B9%90_hu_66e0246568073579.jpg" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+                    <span class="emoji">🍥</span>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">皮皮</a></h1>
+            <h2 class="site-description">欢迎来到一位菜鸟的博客，主要分享自己的学习笔记</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://blog.csdn.net/m0_74087734?spm=1000.2115.3001.5343'
+                        target="_blank"
+                        title="CSDN"
+                        rel="me"
+                    >
+                        
+                        
+                            <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="32px" height="32px" viewBox="0 0 32 32" enable-background="new 0 0 32 32" xml:space="preserve">  <image id="image0" width="32" height="32" x="0" y="0"
+    xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAIGNIUk0AAHomAACAhAAA+gAAAIDo
+AAB1MAAA6mAAADqYAAAXcJy6UTwAAAEyUExURfxVMfx0V/2lkv3Et/7Rx/7Ow/25qvySe/xePPyD
+af7b0/////729f2unPxbOPxaN/2+sP7+/v7i3PxlRfxdO/7Xzv7n4v2wn/3Asv7t6v28rvxWM/3O
+xP7r5/yIb/xXNP2ZhP718/7Pxf2kkP7h2/xkQ/xvUf7r5vyOdvxmRf749/708fxpSvxfPfxwUv2y
+ov2diP7y7/7v7PxZNvx/ZP21pfyHbf2/sfxnR/7OxP79/f7Syf77+/3Lv/22pvx5XP2rmvxhQP77
++vxjQvxsTfyJcfxWMv7WzvxhP/yAZf708vxmRv7z8P2bhvxiQPxYNf3Dtv729PyEav76+v7o4/7Z
+0f7Uy/7g2v759/7v6/x+Y/2woP7z8f7u6v2qmf2qmP3Ctv7Mwf27rf2hjfx6XvxXM5v88O4AAAAB
+YktHRAsf18TAAAAAB3RJTUUH6QsaEBApob1PTQAAAQBJREFUOMtjYBh0gJGJmYWVjZ0DhzQnFzcE
+8PDyYZHmFxDkhgMhYQx5EVGQhJiAuIQkiCGFLi8tAxSVlQMx5RUUubmV0BUoA+VVVKEcNXVBDTR5
+TS1ubm0dOFdXD90AfaABBnj8L2/IzW1kjEeBCdAAU3whyARUYIZPgTlQgQU+BZbc3FbS+BRYc3Pb
+4JNnsAVaIYJPgR1QgT0+BexABQ74FDg6cXMbOiMJuLi6oaoQABrh7gHnenpxi6Mq8PYBxbavH4jt
+bxJgxc0diGZJUDAomQiGhIaFR4DTVAi6MzwjuZGBURSGQz2iY+DSsXG62PzCHxSfoGSdmJScksow
+mAAAr2Ab+wezZ1oAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjUtMTEtMjZUMTY6MTY6NDErMDA6MDCh
+ekdtAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI1LTExLTI2VDE2OjE2OjQxKzAwOjAw0Cf/0QAAACh0
+RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNS0xMS0yNlQxNjoxNjo0MSswMDowMIcy3g4AAAAASUVORK5C
+YII=" />
+</svg>
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/CaiJimmy/hugo-theme-stack'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://twitter.com'
+                        target="_blank"
+                        title="Twitter"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E5%85%B3%E4%BA%8E/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>Links</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    
+                        <li id="i18n-switch">  
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                            <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                                
+                                    <option value="https://pipi2580.github.io/en/" >English</option>
+                                
+                                    <option value="https://pipi2580.github.io/" selected>简体中文</option>
+                                
+                            </select>
+                        </li>
+                    
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#cd命令">cd命令</a></li>
+    <li><a href="#pwd命令">pwd命令</a></li>
+    <li><a href="#mkdir命令">mkdir命令</a></li>
+    <li><a href="#touch命令">touch命令</a></li>
+    <li><a href="#rm命令">rm命令</a></li>
+    <li><a href="#cp命令">cp命令</a></li>
+    <li><a href="#mv命令">mv命令</a></li>
+    <li><a href="#ln命令">ln命令</a>
+      <ol>
+        <li>
+          <ol>
+            <li><a href="#软链接">软链接</a></li>
+            <li><a href="#硬链接">硬链接</a></li>
+          </ol>
+        </li>
+      </ol>
+    </li>
+    <li><a href="#tar命令">tar命令</a>
+      <ol>
+        <li>
+          <ol>
+            <li><a href="#压缩">压缩</a></li>
+            <li><a href="#解压">解压</a></li>
+          </ol>
+        </li>
+      </ol>
+    </li>
+    <li><a href="#vim编辑器">vim编辑器</a>
+      <ol>
+        <li>
+          <ol>
+            <li><a href="#三种模式">三种模式</a></li>
+            <li><a href="#编辑文件">编辑文件</a></li>
+          </ol>
+        </li>
+      </ol>
+    </li>
+  </ol>
+
+  <ol>
+    <li><a href="#ls命令">ls命令</a></li>
+    <li><a href="#tree命令">tree命令</a></li>
+    <li><a href="#cat命令">cat命令</a></li>
+    <li><a href="#moreless命令">more/less命令</a></li>
+    <li><a href="#head命令">head命令</a></li>
+    <li><a href="#tail命令">tail命令</a></li>
+    <li><a href="#find命令">find命令</a></li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            <a href="/categories/linux/" >
+                Linux
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/">Linux常见基础命令</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            本文将学习Linux系统中的一些常用的命令以及相关的参数
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time">
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime='2025-11-27T23:07:12&#43;08:00'>Nov 27, 2025</time>
+            </div>
+        
+
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <time class="article-time--reading">
+                    阅读时长: 8 分钟
+                </time>
+            </div>
+        
+    </footer>
+    
+
+    
+</div>
+
+</header>
+
+    <section class="article-content">
+    
+    
+    <h1 id="目录文件管理命令">目录、文件管理命令
+</h1><h2 id="cd命令">cd命令
+</h2><blockquote>
+<p>切换当前工作目录</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法：cd <span class="o">[</span>目录名<span class="o">]</span>
+</span></span><span class="line"><span class="cl"><span class="nb">cd</span> ..           <span class="c1">#切换到上一层目录（父目录）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">cd</span> ~            <span class="c1">#切换到家目录</span>
+</span></span><span class="line"><span class="cl"><span class="nb">cd</span> -            <span class="c1">#切换到上一次的工作目录</span>
+</span></span><span class="line"><span class="cl"><span class="nb">cd</span> <span class="s2">&#34;My files&#34;</span>   <span class="c1">#切换的目录带有空格的情况下，使用&#34;&#34;将名称括起来</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#对于包含空格的路径，需要使用引号或转义字符\</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><img src="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image.png"
+	width="308"
+	height="59"
+	srcset="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image_hu_795a638c5e65772a.png 480w, /p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image_hu_15a876fa820a1491.png 1024w"
+	loading="lazy"
+	
+		alt="alt text"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="522"
+		data-flex-basis="1252px"
+	
+></p>
+<h2 id="pwd命令">pwd命令
+</h2><blockquote>
+<p>显示当前路径</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法：pwd
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@rhel8 /<span class="o">]</span><span class="c1">#pwd    #在当前工作目录输入pwd命令</span>
+</span></span><span class="line"><span class="cl">/                     <span class="c1">#显示当前工作目录</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="mkdir命令">mkdir命令
+</h2><blockquote>
+<p>创建目录</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法：mkdir <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span>目录名<span class="o">]</span>
+</span></span><span class="line"><span class="cl">mkdir /wl       <span class="c1">#在/目录下创建名为wl的目录</span>
+</span></span><span class="line"><span class="cl">mkdir -p /it/dn <span class="c1">#使用-p参数递归创建，在/it目录不存在的情况下无法创建/it/dn，使用-p可以将/it和/it/dn一起创建</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="touch命令">touch命令
+</h2><blockquote>
+<p>新建文件</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法:touch <span class="o">[</span>选项<span class="o">]</span>  <span class="o">[</span>文件名<span class="o">]</span>
+</span></span><span class="line"><span class="cl">touch /a.txt <span class="c1">#创建在/下创建一个名为a.txt的文件</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="rm命令">rm命令
+</h2><blockquote>
+<p>删除文件或目录</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法：rm <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span>目录名或文件名<span class="o">]</span>
+</span></span><span class="line"><span class="cl">rm /a.txt    <span class="c1">#删除/目录下的a.txt文件</span>
+</span></span><span class="line"><span class="cl">rm -f /a.txt <span class="c1">#强制删除/目录下的a.txt文件</span>
+</span></span><span class="line"><span class="cl">rm -r /it    <span class="c1">#删除/it目录</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#不要使用rm -rf /*，会导致系统内的文件都被删除。使用-f选项的时候需要注意防止误删</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="cp命令">cp命令
+</h2><blockquote>
+<p>复制文件或目录</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法:cp <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span>源路径<span class="o">]</span> <span class="o">[</span>目标路径<span class="o">]</span>
+</span></span><span class="line"><span class="cl">cp /a.txt /root/   <span class="c1">#将/a.txt文件复制到/root目录下</span>
+</span></span><span class="line"><span class="cl">cp -a /a.txt /root <span class="c1">#将/a.txt连同文件的全部属性一起复制到/root下</span>
+</span></span><span class="line"><span class="cl">cp -p /a.txt /root <span class="c1">#将/a.txt连同文件的基本属性一起复制到/root下</span>
+</span></span><span class="line"><span class="cl">cp -r /a /root     <span class="c1">#将/a目录递归复制到/root，/a目录下的内容将全部复制到/root下（复制目录）</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="mv命令">mv命令
+</h2><blockquote>
+<p>移动文件或目录</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法:mv <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span>源路径<span class="o">]</span> <span class="o">[</span>目标路径<span class="o">]</span>
+</span></span><span class="line"><span class="cl">mv /a.txt /b.txt <span class="c1">#将/a.txt移动到/b.txt，这条命令能让a.txt变成b.txt，也就是改名了</span>
+</span></span><span class="line"><span class="cl">mv /a.txt /root  <span class="c1">#将/a.txt移动到/root下，这时候/目录下就没有a.txt这个文件了，现在移动到了/root</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="ln命令">ln命令
+</h2><ul>
+<li>
+<h4 id="软链接">软链接
+</h4></li>
+</ul>
+<p>对一个文件进行链接后生产一个链接文件，类似于快捷方式，可以通过执行或查看链接文件来对被链接的原始文件达到一样的效果。当原始文件被删除后，链接文件没有可以链接的对象，就会失效</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="o">[</span>root@linux1 /<span class="o">]</span><span class="c1"># echo this is a.txt &gt; a.txt #先创建一个文件a.txt并写入内容</span>
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 /<span class="o">]</span><span class="c1"># ln -s /a.txt /root/b.txt   #将/a.txt文件软链接到/root下，链接文件名为b.txt</span>
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 /<span class="o">]</span><span class="c1"># ll /root/                  #查看/root目录</span>
+</span></span><span class="line"><span class="cl">total <span class="m">4</span>
+</span></span><span class="line"><span class="cl">-rw-------. <span class="m">1</span> root root <span class="m">1230</span> Oct <span class="m">11</span> 04:35 anaconda-ks.cfg
+</span></span><span class="line"><span class="cl">lrwxrwxrwx. <span class="m">1</span> root root    <span class="m">6</span> Oct <span class="m">19</span> 05:28 b.txt -&gt; /a.txt  <span class="c1">#软链接文件</span>
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root <span class="m">1385</span> Oct <span class="m">11</span> 04:36 initial-setup-ks.cfg
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 /<span class="o">]</span><span class="c1"># cat /root/b.txt            #查看软链接文件会发现里面是原始文件的内容</span>
+</span></span><span class="line"><span class="cl">this is a.txt
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 /<span class="o">]</span><span class="c1"># rm -f /a.txt               #删除原始文件</span>
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 /<span class="o">]</span><span class="c1"># cat /root/b.txt            #再次查看软链接文件发现无法再查看</span>
+</span></span><span class="line"><span class="cl">cat: /root/b.txt: No such file or directory
+</span></span><span class="line"><span class="cl"><span class="c1">#注：当链接的原始文件和目的文件不在同一个目录下的时候，原始文件必须使用绝对路径表示，否则无效</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><ul>
+<li>
+<h4 id="硬链接">硬链接
+</h4></li>
+</ul>
+<p>对一个文件进行链接后生产一个链接文件，类似于备份，实际上链接文件和原始文件是同一个文件，只不过所在的路径和文件名或许不同，完成链接后文件的inode值会+1，哪怕删除了原始文件，硬链接文件也能使用，直到将inode值为0这个文件才算彻底删干净</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="o">[</span>root@linux1 /<span class="o">]</span><span class="c1"># ln /a.txt /root/b.txt  #将/a.txt文件硬链接到/root，链接文件名为b.txt</span>
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 /<span class="o">]</span><span class="c1"># ll /root/              #查看/root目录</span>
+</span></span><span class="line"><span class="cl">total <span class="m">12</span>
+</span></span><span class="line"><span class="cl">-rw-------. <span class="m">1</span> root root <span class="m">1230</span> Oct <span class="m">11</span> 04:35 anaconda-ks.cfg
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">2</span> root root   <span class="m">14</span> Oct <span class="m">19</span> 05:33 b.txt  <span class="c1">#硬链接文件，发现第二个值变成了2，那是inode值</span>
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root <span class="m">1385</span> Oct <span class="m">11</span> 04:36 initial-setup-ks.cfg
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 /<span class="o">]</span><span class="c1"># cat /root/b.txt        #也能够正常查看内容（更改源文件内容后，链接文件也会一起更改）</span>
+</span></span><span class="line"><span class="cl">this is a.txt
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 /<span class="o">]</span><span class="c1"># rm -f /a.txt           #删除文件</span>
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 /<span class="o">]</span><span class="c1"># ll /root/              #再次查看/root目录</span>
+</span></span><span class="line"><span class="cl">total <span class="m">12</span>
+</span></span><span class="line"><span class="cl">-rw-------. <span class="m">1</span> root root <span class="m">1230</span> Oct <span class="m">11</span> 04:35 anaconda-ks.cfg
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root   <span class="m">14</span> Oct <span class="m">19</span> 05:33 b.txt  <span class="c1">#inode值变成了1</span>
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root <span class="m">1385</span> Oct <span class="m">11</span> 04:36 initial-setup-ks.cfg
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 /<span class="o">]</span><span class="c1"># cat /root/b.txt        #仍然能够正常使用硬链接文件</span>
+</span></span><span class="line"><span class="cl">this is a.txt
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="tar命令">tar命令
+</h2><blockquote>
+<p>压缩/解压文件和目录</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">压缩格式：
+</span></span><span class="line"><span class="cl">.zip    <span class="c1">#跨平台支持最好，支持加密和分卷压缩，压缩率一般</span>
+</span></span><span class="line"><span class="cl">.rar    <span class="c1">#高压缩率，支持恢复记录和分卷压缩，但非完全开源</span>
+</span></span><span class="line"><span class="cl">.7z     <span class="c1">#开源，高压缩率</span>
+</span></span><span class="line"><span class="cl">.tar    <span class="c1">#仅打包不压缩，保存Linux文件权限和属性</span>
+</span></span><span class="line"><span class="cl">.gz     <span class="c1">#压缩速度快，通常配合tar使用</span>
+</span></span><span class="line"><span class="cl">.bz2    <span class="c1">#比gz压缩率高，但速度较慢</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><ul>
+<li>
+<h4 id="压缩">压缩
+</h4></li>
+</ul>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法:tar <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span>压缩包名称<span class="o">]</span> <span class="o">[</span>压缩内容<span class="o">]</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 a<span class="o">]</span><span class="c1"># ll                                       #查看当前目录，有三个文件</span>
+</span></span><span class="line"><span class="cl">total <span class="m">0</span>
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root <span class="m">0</span> Oct <span class="m">19</span> 05:51 file01
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root <span class="m">0</span> Oct <span class="m">19</span> 05:51 file02
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root <span class="m">0</span> Oct <span class="m">19</span> 05:51 file03
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 a<span class="o">]</span><span class="c1"># tar -czf file.tar.gz file01 file02 file03 #将三个文件压缩到file.tar.gz</span>
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 a<span class="o">]</span><span class="c1"># ll                                       #查看当前目录，多了一个压缩包</span>
+</span></span><span class="line"><span class="cl">total <span class="m">4</span>
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root   <span class="m">0</span> Oct <span class="m">19</span> 05:51 file01
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root   <span class="m">0</span> Oct <span class="m">19</span> 05:51 file02
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root   <span class="m">0</span> Oct <span class="m">19</span> 05:51 file03
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root <span class="m">165</span> Oct <span class="m">19</span> 05:52 file.tar.gz
+</span></span></code></pre></td></tr></table>
+</div>
+</div><ul>
+<li>
+<h4 id="解压">解压
+</h4></li>
+</ul>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法:tar <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span>压缩包名称<span class="o">]</span> -C <span class="o">[</span>解压到的目录<span class="o">]</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 a<span class="o">]</span><span class="c1"># tar -xzf file.tar.gz -C /root/   #将file.tar.gz压缩包解压到/root下</span>
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@linux1 a<span class="o">]</span><span class="c1"># ll /root/                        #查看/root目录，文件成功解压</span>
+</span></span><span class="line"><span class="cl">total <span class="m">12</span>
+</span></span><span class="line"><span class="cl">-rw-------. <span class="m">1</span> root root <span class="m">1230</span> Oct <span class="m">11</span> 04:35 anaconda-ks.cfg
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root    <span class="m">0</span> Oct <span class="m">19</span> 05:51 file01 <span class="c1">#这三个文件都是刚刚压缩进去的文件</span>
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root    <span class="m">0</span> Oct <span class="m">19</span> 05:51 file02
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root    <span class="m">0</span> Oct <span class="m">19</span> 05:51 file03
+</span></span><span class="line"><span class="cl">-rw-r--r--. <span class="m">1</span> root root <span class="m">1385</span> Oct <span class="m">11</span> 04:36 initial-setup-ks.cfg
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="vim编辑器">vim编辑器
+</h2><blockquote>
+<p>文本编辑器，经典编辑器vi的增加模式</p>
+</blockquote>
+<h4 id="三种模式">三种模式
+</h4><ul>
+<li><strong>命令模式：</strong> 执行编辑器核心操作（移动光标、复制、粘贴、删除等）
+打开vim默认进入该模式，在其他模式下按ESC键即可返回</li>
+</ul>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">dd	                <span class="c1">#删除当前行,在dd前添加数字指定删除的行数</span>
+</span></span><span class="line"><span class="cl">yy	                <span class="c1">#复制当前行,在yy前添加数字指定删除的行数</span>
+</span></span><span class="line"><span class="cl">p	                <span class="c1">#粘贴</span>
+</span></span><span class="line"><span class="cl">u或Ctrl+r	        <span class="c1">#撤销</span>
+</span></span><span class="line"><span class="cl">v或V或Ctrl+v 	        <span class="c1">#进入可视模式（字符/行/块选择）</span>
+</span></span><span class="line"><span class="cl">i或a或o    	        <span class="c1">#进入输入模式（见下文）</span>
+</span></span><span class="line"><span class="cl">:	                <span class="c1">#进入末行模式 </span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><ul>
+<li><strong>输入模式：</strong> 直接输入或编辑文本内容
+输入以下内容均可进入输入模式</li>
+</ul>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">i      <span class="c1">#光标前插入</span>
+</span></span><span class="line"><span class="cl">a      <span class="c1">#光标后插入</span>
+</span></span><span class="line"><span class="cl">I      <span class="c1">#行首插入</span>
+</span></span><span class="line"><span class="cl">A      <span class="c1">#行尾插入</span>
+</span></span><span class="line"><span class="cl">o      <span class="c1">#下方新建一行插入</span>
+</span></span><span class="line"><span class="cl">O      <span class="c1">#上方新建一行插入</span>
+</span></span><span class="line"><span class="cl">按ESC  <span class="c1">#返回命令模式</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><ul>
+<li><strong>末行模式：</strong> 执行文件操作（保存、退出等）
+在命令模式下按:进入</li>
+</ul>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">:w	            <span class="c1">#保存文件</span>
+</span></span><span class="line"><span class="cl">:q	            <span class="c1">#退出 Vim</span>
+</span></span><span class="line"><span class="cl">:wq或:x	            <span class="c1">#保存并退出</span>
+</span></span><span class="line"><span class="cl">:q!	            <span class="c1">#强制退出（不保存）</span>
+</span></span><span class="line"><span class="cl">:s/old/new	    <span class="c1">#替换当前行第一个匹配，将old的内容替换为new</span>
+</span></span><span class="line"><span class="cl">:%s/old/new/g	    <span class="c1">#全局替换所有匹配，将old的内容替换为new</span>
+</span></span><span class="line"><span class="cl">:set number	    <span class="c1">#显示行数</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="编辑文件">编辑文件
+</h4><p>输入vim+文件名,例如：<code>vim a.txt</code>
+进入配置页面，此时我们正在命令模式
+<img src="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-1.png"
+	width="572"
+	height="417"
+	srcset="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-1_hu_64a81ec037219d7e.png 480w, /p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-1_hu_e585900242e22be7.png 1024w"
+	loading="lazy"
+	
+		alt="alt text"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="137"
+		data-flex-basis="329px"
+	
+></p>
+<p>需要编辑可以使用i/a/o等按键进入插入，按照具体情况根据需求使用</p>
+<p>输入i后，左下角变为INSERT，成功进入插入模式，此时可以随意写入内容
+<img src="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-2.png"
+	width="572"
+	height="417"
+	srcset="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-2_hu_58e3cb0566be1ea8.png 480w, /p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-2_hu_b1e1ae4b6023291c.png 1024w"
+	loading="lazy"
+	
+		alt="alt text"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="137"
+		data-flex-basis="329px"
+	
+></p>
+<p>写入内容后，按ESC键返回命令模式</p>
+<p>输入yy，即可复制光标所在那一行的内容</p>
+<p><img src="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-3.png"
+	width="393"
+	height="229"
+	srcset="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-3_hu_be371ff2f8e39401.png 480w, /p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-3_hu_c7d2889179326b0e.png 1024w"
+	loading="lazy"
+	
+		alt="alt text"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="171"
+		data-flex-basis="411px"
+	
+></p>
+<p>按下p，将刚刚复制的内容粘贴</p>
+<p><img src="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-4.png"
+	width="226"
+	height="141"
+	srcset="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-4_hu_9c3c3eb4652f7d43.png 480w, /p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-4_hu_1bb11792aa7c7f3a.png 1024w"
+	loading="lazy"
+	
+		alt="alt text"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="160"
+		data-flex-basis="384px"
+	
+></p>
+<p>输入:，进入末行模式
+<img src="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-6.png"
+	width="572"
+	height="417"
+	srcset="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-6_hu_90363be2654a4c23.png 480w, /p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-6_hu_273f6d00c3f0d155.png 1024w"
+	loading="lazy"
+	
+		alt="alt text"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="137"
+		data-flex-basis="329px"
+	
+></p>
+<p>输入set number，显示行数
+<img src="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-7.png"
+	width="567"
+	height="411"
+	srcset="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-7_hu_20d84fa3cdea0930.png 480w, /p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-7_hu_3a000bb7bfdf10eb.png 1024w"
+	loading="lazy"
+	
+		alt="alt text"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="137"
+		data-flex-basis="331px"
+	
+></p>
+<p>输入:wq!强制保存并退出，此时文件编辑成功
+<img src="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-8.png"
+	width="572"
+	height="417"
+	srcset="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-8_hu_fbd9126a788261aa.png 480w, /p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-8_hu_a0cbfe54210715cb.png 1024w"
+	loading="lazy"
+	
+		alt="alt text"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="137"
+		data-flex-basis="329px"
+	
+></p>
+<h1 id="目录文件浏览命令">目录、文件浏览命令
+</h1><h2 id="ls命令">ls命令
+</h2><blockquote>
+<p>查看目录内容</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法:ls <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span>目录名<span class="o">]</span>
+</span></span><span class="line"><span class="cl">ls -l    <span class="c1">#查看目录下的所有目录和文件的详细信息（可以写成ll）</span>
+</span></span><span class="line"><span class="cl">ls -a    <span class="c1">#查看目录下所有文件，包括.开头的隐藏文件</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="tree命令">tree命令
+</h2><blockquote>
+<p>树状显示目录结构</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法：tree <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span>目录<span class="o">]</span>
+</span></span><span class="line"><span class="cl">tree -a    <span class="c1">#以树状图形式显示，包括隐藏文件</span>
+</span></span><span class="line"><span class="cl">tree -d    <span class="c1">#以树状图形式显示，只显示目录</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="cat命令">cat命令
+</h2><blockquote>
+<p>查看文件内容（适用于内容较短的文件）</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法:cat <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span>文件名<span class="o">]</span>
+</span></span><span class="line"><span class="cl">cat /a.txt     <span class="c1">#查看/a.txt文件的内容</span>
+</span></span><span class="line"><span class="cl">cat -n /a.txt  <span class="c1">#查看a.txt,并在每行前加上行号</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="moreless命令">more/less命令
+</h2><blockquote>
+<p>分页显示输出内容（适用于内容较长，一页无法显示所有内容的文件）</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法:more/less <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span>文件名<span class="o">]</span> <span class="c1">#more和less差不多，只是部分选项有些不一样</span>
+</span></span><span class="line"><span class="cl">more /etc/passwd  <span class="c1">#分页查看/etc/passwd文件的内容</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#在more查看内容的时候，按空格翻看下一页，B翻看上一页，q退出</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>内容比较多的一些文件，一页无法完全显示文件内容 ，使用more命令查看就可以将文件内容分页查看；如下图，使用more命令显示了文件·67%的内容，输入空格即可翻页查看下一页的内容
+<img src="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-9.png"
+	width="581"
+	height="625"
+	srcset="/p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-9_hu_fae45b973f5f13de.png 480w, /p/linux%E5%B8%B8%E8%A7%81%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/image-9_hu_9b27bd12c30ada8d.png 1024w"
+	loading="lazy"
+	
+		alt="alt text"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="92"
+		data-flex-basis="223px"
+	
+></p>
+<h2 id="head命令">head命令
+</h2><blockquote>
+<p>显示一个文件内容最前面的若干行</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法:head <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span>数字<span class="o">]</span> <span class="o">[</span>文件名<span class="o">]</span>
+</span></span><span class="line"><span class="cl">head -n <span class="m">5</span> /etc/passwd <span class="c1">#查看/etc/passwd文件最前的五行</span>
+</span></span><span class="line"><span class="cl">（实际上不需要-n选项，直接-+数字也能实现）
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="tail命令">tail命令
+</h2><blockquote>
+<p>显示一个文件内容最后面的若干行</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法:tail <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span>数字<span class="o">]</span> <span class="o">[</span>文件名<span class="o">]</span>
+</span></span><span class="line"><span class="cl">tail -3 /etc/passwd <span class="c1">#查看/etc/passwd文件最后的三行</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="find命令">find命令
+</h2><blockquote>
+<p>从指定目录中查找指定文件</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">用法：find <span class="o">[</span>指定目录<span class="o">]</span> <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span>指定文件<span class="o">]</span>
+</span></span><span class="line"><span class="cl">find / -name local.repo			<span class="c1">#按文件名查找。从/目录找出名字为loal.repo的文件</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl">find /tmp -user root	    	<span class="c1">#按用户名查找。从/tmp目录找出文件所有者为root的文件</span>
+</span></span><span class="line"><span class="cl">find / -group root    			<span class="c1">#按用户组查找。从/目录找出文件所属组为root的文件</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl">find /root -type f              <span class="c1">#按文件类型查找。从/root查找普通文件</span>
+</span></span><span class="line"><span class="cl">find /root -type d              <span class="c1">#按文件类型查找。从/root查找目录</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl">find /root -perm <span class="m">644</span>            <span class="c1">#按文件权限查找。从/root查找权限精确匹配644的文件</span>
+</span></span><span class="line"><span class="cl">find /root -perm -644           <span class="c1">#按文件权限查找。从/root查找权限至少包含644的文件</span>
+</span></span><span class="line"><span class="cl">find /root -perm /u<span class="o">=</span>rw          <span class="c1">#按文件权限查找。从/root查找文件所有者具有读写权限的文件</span>
+</span></span><span class="line"><span class="cl">（关于权限和用户组以后再讲解）
+</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/linux/">Linux</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+     
+    
+        
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+        2025 pipi
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.32.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.c922af694cc257bf1ecc41c0dd7b0430f9114ec280ccf67cd2c6ad55f5316c4e.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+<div id="particles-js"></div>
+
+<script src=https://pipi2580.github.io/background/particles.min.js></script>
+
+<script>
+  particlesJS.load('particles-js', "https://pipi2580.github.io/background/particlesjs-config.json", function() {
+    console.log('particles.js loaded - callback');
+  });
+</script>
+
+<script>
+    
+    const cssPath = "https://pipi2580.github.io/waifu/waifu.css"
+    const tipsJsonPath = "https://pipi2580.github.io/waifu/waifu-tips.json"
+    const live2dJsPath = "https://pipi2580.github.io/waifu/live2d.min.js"
+    
+    const live2d_path = "https://fastly.jsdelivr.net/gh/stevenjoezhang/live2d-widget@latest/";
+
+    
+    function loadExternalResource(url, type) {
+        return new Promise((resolve, reject) => {
+            let tag;
+            if (type === "css") {
+                tag = document.createElement("link");
+                tag.rel = "stylesheet";
+                tag.href = url;
+            }
+            else if (type === "js") {
+                tag = document.createElement("script");
+                tag.src = url;
+            }
+            if (tag) {
+                tag.onload = () => resolve(url);
+                tag.onerror = () => reject(url);
+                document.head.appendChild(tag);
+            }
+        });
+    }
+
+    
+    if (screen.width >= 768) {
+        Promise.all([
+            loadExternalResource(cssPath, "css"),
+            loadExternalResource(live2d_path + "live2d.min.js", "js"),
+            loadExternalResource(live2d_path + "waifu-tips.js", "js")
+        ]).then(() => {
+            
+            initWidget({
+                waifuPath: tipsJsonPath,
+                cdnPath: "https://fastly.jsdelivr.net/gh/fghrsh/live2d_api/",
+                tools: ["hitokoto", "asteroids", "switch-model", "switch-texture", "photo", "info", "quit"]
+            });
+        });
+    }
+
+function initWaifuMouseEvent() {
+        const waifu = document.getElementById("waifu");
+        let isDown = false;
+        let waifuLeft;
+        let mouseLeft;
+        let waifuTop;
+        let mouseTop;
+        
+        waifu.onmousedown = function (e) {
+            isDown = true;
+            
+            waifuLeft = waifu.offsetLeft;
+            mouseLeft = e.clientX;
+            
+            waifuTop = waifu.offsetTop;
+            mouseTop = e.clientY;
+        }
+        
+        window.onmousemove = function (e) {
+            if (!isDown) {
+                return;
+            }
+            
+            let currentLeft = waifuLeft + (e.clientX - mouseLeft);
+            if (currentLeft < 0) {
+                currentLeft = 0;
+            } else if (currentLeft > window.innerWidth - 300) {
+                currentLeft = window.innerWidth - 300;
+            }
+            waifu.style.left = currentLeft  + "px";
+            
+            let currentTop = waifuTop + (e.clientY - mouseTop);
+            if (currentTop < 30) {
+                currentTop = 30
+            } else if (currentTop > window.innerHeight - 290) {
+                currentTop = window.innerHeight - 290
+            }
+            waifu.style.top = currentTop + "px";
+        }
+        
+        window.onmouseup = function (e) {
+            isDown = false;
+        }
+    }
+
+    
+</script>
+
+<style>
+  #particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: -1;
+  }
+</style>
+
+    </body>
+</html>
